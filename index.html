@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="sky"></div>
+<div class="moon"></div>
+<h1>Merry Christmas</h1>
+<div class="ground"></div>
+
+<div class="tree" id="tree" title="Click to change the lights">
+  <div class="tier"></div>
+  <div class="tier"></div>
+  <div class="tier"></div>
+  <div class="trunk"></div>
+  <div class="star-glow"><div class="star"></div></div>
+  <div class="gift red"></div>
+  <div class="gift blue"></div>
+  <div class="gift gold"></div>
+</div>
+
+<div id="snow"></div>
+
+<div class="controls">
+  <button class="btn" id="lightsBtn" type="button">Lights on</button>
+  <button class="btn gold-btn" id="adventBtn" type="button">🎁 Advent calendar</button>
+  <label>Snow <input id="snowRange" type="range" min="0" max="300" value="120"></label>
+</div>
+
+<div class="advent" id="advent" hidden role="dialog" aria-modal="true" aria-labelledby="adventTitle">
+  <div class="advent-card">
+    <h2 id="adventTitle">Advent calendar</h2>
+    <p class="advent-note" id="adventNote"></p>
+    <div class="doors" id="doors"></div>
+    <p class="message" id="message">Pick a door.</p>
+    <p class="advent-note" id="count"></p>
+    <button class="btn" id="closeBtn" type="button">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --sky-top: #050a24;
+  --sky-bottom: #2b3a7a;
+  --snow: #f4f9ff;
+  --pine-light: #2e9b62;
+  --pine-dark: #0a5a3a;
+  --gold: #ffd54a;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+  font-family: "Mountains of Christmas", Georgia, "Times New Roman", serif;
+  color: #fff;
+}
+
+/* ---------- Sky ---------- */
+.star-dot { position: absolute; background: #fff; border-radius: 50%; animation: twinkle 3s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .15; } to { opacity: 1; } }
+.moon {
+  position: absolute; top: 9vh; right: 8vw; width: 64px; height: 64px;
+  border-radius: 50%; background: #fffbe6; box-shadow: 0 0 40px 12px rgba(255, 250, 200, .35);
+}
+h1 {
+  position: absolute; top: 4vh; left: 0; right: 0; margin: 0; text-align: center;
+  font-size: clamp(2.2rem, 8vw, 4.5rem); text-shadow: 0 0 18px rgba(255, 213, 74, .6);
+}
+.ground {
+  position: absolute; bottom: 0; left: -20%; width: 140%; height: 18vh;
+  background: var(--snow); border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  box-shadow: 0 -8px 30px rgba(255, 255, 255, .25);
+}
+
+/* ---------- Tree ---------- */
+.tree {
+  position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%);
+  width: min(320px, 70vw, 42vh); aspect-ratio: 320 / 400; cursor: pointer;
+}
+.tier {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(var(--pine-light), var(--pine-dark));
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+.tier:nth-child(1) { top: 6%;  width: 56%;  height: 36%; }
+.tier:nth-child(2) { top: 28%; width: 76%;  height: 38%; }
+.tier:nth-child(3) { top: 50%; width: 100%; height: 40%; }
+.trunk { position: absolute; left: 44%; top: 88%; width: 12%; height: 12%; background: #5b3a1e; border-radius: 0 0 4px 4px; }
+.star-glow {
+  position: absolute; left: 43%; top: -4%; width: 14%; aspect-ratio: 1;
+  filter: drop-shadow(0 0 10px var(--gold)); animation: pulse 2s ease-in-out infinite alternate;
+}
+.star {
+  width: 100%; height: 100%; background: var(--gold);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+@keyframes pulse { from { transform: scale(.9); } to { transform: scale(1.15); } }
+
+.bulb {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 8px 2px var(--c); animation: blink 1.4s ease-in-out infinite alternate;
+}
+@keyframes blink { from { opacity: .35; } to { opacity: 1; } }
+.tree.off .bulb { animation: none; opacity: .12; box-shadow: none; }
+
+.gift { position: absolute; bottom: -3%; width: 15%; aspect-ratio: 1; border-radius: 3px; }
+.gift::before, .gift::after { content: ""; position: absolute; background: rgba(255, 255, 255, .8); }
+.gift::before { left: 42%; top: 0; width: 16%; height: 100%; }
+.gift::after  { top: 42%; left: 0; height: 16%; width: 100%; }
+.gift.red  { left: -6%; background: #c62839; }
+.gift.blue { left: 88%; background: #2f6fd1; width: 12%; }
+.gift.gold { left: 74%; background: #e0a526; width: 10%; bottom: -5%; }
+
+/* ---------- Snow ---------- */
+#snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.flake { position: absolute; top: 0; background: #fff; border-radius: 50%; filter: blur(.6px); animation: fall linear infinite; }
+@keyframes fall {
+  from { transform: translate3d(0, -10vh, 0); }
+  to   { transform: translate3d(var(--drift), 110vh, 0); }
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 16px;
+  margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 18px; border-radius: 24px; width: max-content; max-width: calc(100vw - 24px);
+  background: rgba(10, 16, 48, .8); font-family: Georgia, serif; font-size: .95rem;
+}
+.controls label { display: flex; align-items: center; gap: 8px; }
+.btn {
+  font: inherit; color: #fff; background: #c62839; border: 0;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.btn.gold-btn { background: var(--gold); color: #5a1010; font-weight: bold; }
+.btn:focus-visible, .controls input:focus-visible, .door:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Advent calendar ---------- */
+.advent {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px;
+  background: rgba(5, 10, 36, .8); backdrop-filter: blur(6px);
+}
+.advent[hidden] { display: none; }
+.advent-card {
+  width: min(560px, 100%); max-height: 100%; overflow-y: auto; padding: 22px; text-align: center;
+  border-radius: 20px; background: linear-gradient(#14235a, #0a1240);
+  box-shadow: 0 0 40px rgba(255, 213, 74, .25); animation: pop .35s ease-out;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.advent h2 { margin: 0 0 4px; font-size: 2.2rem; color: var(--gold); }
+.advent-note { margin: 0 0 14px; font-family: Georgia, serif; font-size: .9rem; opacity: .8; }
+
+.doors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+@media (max-width: 480px) { .doors { grid-template-columns: repeat(4, 1fr); } }
+.door {
+  position: relative; aspect-ratio: 1; perspective: 500px; padding: 0; border: 0;
+  background: none; cursor: pointer; font: inherit; color: inherit;
+}
+.door-back, .door-front { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 8px; }
+.door-back {
+  font-size: 1.8rem; background: radial-gradient(#fff6c8, var(--gold)); box-shadow: inset 0 0 10px rgba(0, 0, 0, .35);
+}
+.door-front {
+  font-size: 1.6rem; color: var(--gold); border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #c62839, #8f1423);
+  transform-origin: left center; transition: transform .6s; backface-visibility: hidden;
+}
+.door:nth-child(3n+2) .door-front { background: linear-gradient(135deg, var(--pine-light), var(--pine-dark)); }
+.door:nth-child(3n)   .door-front { background: linear-gradient(135deg, #2f6fd1, #1b3f85); }
+.door.open .door-front { transform: rotateY(-115deg); }
+.door.locked .door-front { filter: grayscale(.7) brightness(.7); cursor: not-allowed; }
+.door.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.message { min-height: 3.2em; margin: 16px 0 6px; font-family: Georgia, serif; line-height: 1.4; }
